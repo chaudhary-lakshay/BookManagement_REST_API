@@ -19,7 +19,7 @@ import in.lakshay.service.IBookService;
 
 @RestController
 @RequestMapping("/api/book")
-public class BookResstController {
+public class BookRestController {
 	
 	@Autowired
 	private IBookService service;
