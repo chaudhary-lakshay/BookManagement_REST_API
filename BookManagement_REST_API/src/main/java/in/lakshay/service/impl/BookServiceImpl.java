@@ -30,7 +30,7 @@ public class BookServiceImpl implements IBookService{
 		if(opt.isPresent())
 			return opt.get();
 		else
-			throw new RuntimeException("book '"+id+"' Not exist");
+			throw new RuntimeException("book '"+id+"' does not exist");
 	}
 
 	@Override
@@ -47,7 +47,7 @@ public class BookServiceImpl implements IBookService{
 		if(id!=null && repo.existsById(id)) {
 			repo.save(book);
 		}else {
-			throw new RuntimeException("book '"+id+"' Not exist");
+			throw new RuntimeException("book '"+id+"' does not exist");
 		}
 		
 	}
