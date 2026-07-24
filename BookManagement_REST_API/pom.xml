@@ -11,7 +11,7 @@
 	<groupId>in.lakshay</groupId>
 	<artifactId>BookManagement_REST_API</artifactId>
 	<version>3.3.0</version>
-	<name>AOP_logs_Demo-1</name>
+	<name>BookManagement_REST_API</name>
 	<description>a simple book management REST API</description>
 	<url/>
 	<licenses>
