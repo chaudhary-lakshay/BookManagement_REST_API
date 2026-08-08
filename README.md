@@ -73,6 +73,26 @@ Simply open the `index.html` file in your browser.
 
 ---
 
+## Configuration
+
+The application reads the following environment variables at startup. All have
+defaults so that local development works out of the box with no extra setup.
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DB_URL` | JDBC connection URL for MySQL | `jdbc:mysql://localhost:3306/books_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` |
+| `DB_USER` | Database username | `bookapp` |
+| `DB_PASSWORD` | Database password | *(empty)* |
+
+Example:
+```sh
+export DB_USER=myuser
+export DB_PASSWORD=secret
+mvn spring-boot:run
+```
+
+---
+
 ## 🛠️ Technologies Used
 - **Frontend:** HTML, CSS, JavaScript (Vanilla JS)
 - **Backend:** REST API (Spring Boot)
