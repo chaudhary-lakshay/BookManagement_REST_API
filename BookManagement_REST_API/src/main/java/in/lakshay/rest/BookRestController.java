@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import in.lakshay.entity.Book;
 import in.lakshay.service.IBookService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/book")
@@ -25,7 +26,7 @@ public class BookRestController {
 	private IBookService service;
 
 	@PostMapping("/create")
-	public ResponseEntity<String> createBook(@RequestBody Book book){
+	public ResponseEntity<String> createBook(@Valid @RequestBody Book book){
 		Long id=service.createBook(book);
 		String message="Book '"+id+"' created!";
 		return new ResponseEntity<String>(message,HttpStatus.OK);
@@ -46,7 +47,7 @@ public class BookRestController {
 	}
 
 	@PutMapping("/modify")
-	public ResponseEntity<String> updateBook(@RequestBody Book book){
+	public ResponseEntity<String> updateBook(@Valid @RequestBody Book book){
 		service.updateBook(book);
 		return new ResponseEntity<String>("Book updated!",HttpStatus.OK);
 	}
