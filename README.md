@@ -81,7 +81,7 @@ defaults so that local development works out of the box with no extra setup.
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `DB_URL` | JDBC connection URL for MySQL | `jdbc:mysql://localhost:3306/books_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` |
-| `DB_USER` | Database username | `bookapp` |
+| `DB_USER` | Database username | `root` |
 | `DB_PASSWORD` | Database password | *(empty)* |
 
 Example:
