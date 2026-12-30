@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
-    fetch("http://localhost:8080/api/book/all")
+    fetch("/api/book/all")
         .then(response => response.json())
         .then(books => {
             const bookList = document.getElementById("book-list");
@@ -36,7 +36,7 @@ function updateBook(event) {
     const author = document.getElementById("update-author").value;
     const price = document.getElementById("update-price").value;
     
-    fetch("http://localhost:8080/api/book/modify", {
+    fetch("/api/book/modify", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, title, author, price })
@@ -48,7 +48,7 @@ function updateBook(event) {
 
 function deleteBook(id) {
     if (confirm("Are you sure you want to delete this book?")) {
-        fetch(`http://localhost:8080/api/book/remove/${id}`, { method: "DELETE" })
+        fetch(`/api/book/remove/${id}`, { method: "DELETE" })
             .then(() => location.reload());
     }
 }
@@ -74,7 +74,7 @@ document.getElementById("new-book-form").addEventListener("submit", function(eve
     const price = document.getElementById("price").value;
     
     if (title && author && price) {
-        fetch("http://localhost:8080/api/book/create", {
+        fetch("/api/book/create", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ title, author, price })
