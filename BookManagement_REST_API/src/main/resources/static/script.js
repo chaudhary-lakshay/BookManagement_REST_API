@@ -5,16 +5,28 @@ document.addEventListener("DOMContentLoaded", function() {
             const bookList = document.getElementById("book-list");
             books.forEach(book => {
                 const row = document.createElement("tr");
-                row.innerHTML = `
-                    <td>${book.id}</td>
-                    <td>${book.title}</td>
-                    <td>${book.author}</td>
-                    <td>${book.price}</td>
-                    <td>
-                        <button class="update-btn" onclick="openUpdateModal(${book.id}, '${book.title}', '${book.author}', ${book.price})">Update</button>
-                        <button class="delete-btn" onclick="deleteBook(${book.id})">🗑️</button>
-                    </td>
-                `;
+                for (const value of [book.id, book.title, book.author, book.price]) {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                }
+
+                const actions = document.createElement("td");
+                const update = document.createElement("button");
+                update.className = "update-btn";
+                update.textContent = "Update";
+                update.addEventListener("click", () =>
+                    openUpdateModal(book.id, book.title, book.author, book.price)
+                );
+                actions.appendChild(update);
+
+                const remove = document.createElement("button");
+                remove.className = "delete-btn";
+                remove.textContent = "🗑️";
+                remove.setAttribute("aria-label", "Delete book");
+                remove.addEventListener("click", () => deleteBook(book.id));
+                actions.appendChild(remove);
+                row.appendChild(actions);
                 bookList.appendChild(row);
             });
         })
