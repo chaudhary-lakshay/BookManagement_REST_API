@@ -1,5 +1,6 @@
 package in.lakshay.rest;
 
+import java.net.URI;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +30,7 @@ public class BookRestController {
 	public ResponseEntity<String> createBook(@Valid @RequestBody Book book){
 		Long id=service.createBook(book);
 		String message="Book '"+id+"' created!";
-		return new ResponseEntity<String>(message,HttpStatus.OK);
+		return ResponseEntity.created(URI.create("/api/book/find/" + id)).body(message);
 	}
 
 	@GetMapping("/all")
